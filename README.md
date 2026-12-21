@@ -1,1 +1,86 @@
-# hospital-readmission-prediction
+# Hospital Readmission Prediction
+
+Predicting whether a diabetes patient will be readmitted to hospital within 30 days of discharge.
+
+**Status:** Phase 1 (data cleaning and preprocessing) is complete. Modelling has not started yet.
+
+## Problem statement
+
+An early readmission is costly for the hospital and often a sign that the patient needed more support after discharge. If high-risk patients can be identified before they leave, hospitals can focus follow-up care on them.
+
+This is a binary classification problem: was the patient readmitted in fewer than 30 days, or not? Only about 11% of stays were, so the target is strongly unbalanced.
+
+## Dataset
+
+**Diabetes 130-US Hospitals for Years 1999-2008**: 101,766 hospital stays and 50 columns covering demographics, diagnoses, lab tests, medications and previous visits.
+
+- [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008) (includes both files used here)
+- [Kaggle](https://www.kaggle.com/datasets/brandao/diabetes)
+
+The CSV files are not stored in this repository.
+
+## Phase 1: cleaning workflow
+
+The full analysis, with the reason for each decision, is in [`notebooks/01_initial_exploration.ipynb`](notebooks/01_initial_exploration.ipynb). It uses only Pandas and NumPy.
+
+| Finding | Action |
+|---|---|
+| `None` in the lab columns means "not tested", but Pandas reads it as missing | Changed the loading settings and relabelled it `Not tested` |
+| `weight` is 97% missing; `payer_code` is 40% missing and not clinical | Dropped both columns |
+| `medical_specialty`, `race` and the diagnosis columns have missing values | Kept and labelled `Unknown` |
+| 1,652 stays ended in death and 771 in hospice care | Removed, using the official code mapping |
+| 3 rows have an invalid gender | Removed |
+| `examide` and `citoglipton` contain a single value | Dropped both columns |
+| 23.5% of patients have more than one stay | Kept; data must later be split by patient to avoid leakage |
+
+### Result
+
+| | Before | After |
+|---|---:|---:|
+| Rows | 101,766 | 99,340 |
+| Columns | 50 | 46 |
+| Missing cells | 192,849 | 0 |
+| Expired or hospice stays | 2,423 | 0 |
+| Readmitted within 30 days | 11.16% | 11.39% |
+
+Of the missing cells, 52,641 were labelled `Unknown` rather than filled with estimated values. The others were in removed rows or columns.
+
+## Project structure
+
+```text
+hospital-readmission-prediction/
+├── data/
+│   ├── raw/                  # Original files (CSVs not tracked)
+│   └── processed/            # Cleaned output (not tracked)
+├── notebooks/
+│   └── 01_initial_exploration.ipynb
+├── requirements.txt
+└── README.md
+```
+
+## How to run
+
+Tested with Python 3.14 on Windows.
+
+1. Clone the repository and open its folder in a terminal.
+2. Download the dataset from UCI and place `diabetic_data.csv` and `IDS_mapping.csv` in `data/raw/`.
+3. Create the environment and install the packages:
+
+   ```powershell
+   py -3.14 -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   python -m pip install -r requirements.txt
+   ```
+
+   On macOS or Linux, use `python3.14 -m venv .venv` and `source .venv/bin/activate`.
+4. Open the notebook in VS Code, select the `.venv` kernel, and choose **Run All**. The clean file is saved to `data/processed/diabetic_data_cleaned.csv`.
+
+## Next steps
+
+- Create the binary target and prepare the features
+- Split the data by patient
+- Train and compare models with metrics suited to unbalanced data
+
+## Reference
+
+Strack, B., DeShazo, J. P., Gennings, C., Olmo, J. L., Ventura, S., Cios, K. J., & Clore, J. N. (2014). Impact of HbA1c Measurement on Hospital Readmission Rates: Analysis of 70,000 Clinical Database Patient Records. *BioMed Research International*, 2014, Article ID 781670.
