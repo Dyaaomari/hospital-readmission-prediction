@@ -33,7 +33,7 @@ The full analysis, with the reason for each decision, is in [`notebooks/01_initi
 | `examide` and `citoglipton` contain a single value | Dropped both columns |
 | 23.5% of patients have more than one stay | Kept; data must later be split by patient to avoid leakage |
 
-### Result
+### Cleaning result
 
 | | Before | After |
 |---|---:|---:|
@@ -44,6 +44,18 @@ The full analysis, with the reason for each decision, is in [`notebooks/01_initi
 | Readmitted within 30 days | 11.16% | 11.39% |
 
 Of the missing cells, 52,641 were labelled `Unknown` rather than filled with estimated values. The others were in removed rows or columns.
+
+### Preprocessing
+
+Five columns are added after cleaning. The original columns are kept.
+
+| New column | Description |
+|---|---|
+| `readmitted_30d` | Binary target: `1` if `readmitted` is `<30`, otherwise `0` |
+| `age_mid` | Midpoint of the age range as a number, for example `[70-80)` becomes `75` |
+| `diag_1_group`, `diag_2_group`, `diag_3_group` | ICD-9 diagnosis codes grouped into the categories of Strack et al. (2014), such as `Circulatory` or `Diabetes`, plus `Unknown` |
+
+The exported file has **99,340 rows x 51 columns**.
 
 ## Project structure
 
@@ -77,7 +89,6 @@ Tested with Python 3.14 on Windows.
 
 ## Next steps
 
-- Create the binary target and prepare the features
 - Split the data by patient
 - Train and compare models with metrics suited to unbalanced data
 
