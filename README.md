@@ -105,7 +105,7 @@ hospital-readmission-prediction/
 Tested with Python 3.14 on Windows.
 
 1. Clone the repository and open its folder in a terminal.
-2. Download the dataset from UCI and place `diabetic_data.csv` and `IDS_mapping.csv` in `data/raw/`.
+2. Create the folder `data/raw/` if it does not exist. Download the dataset from UCI and place `diabetic_data.csv` and `IDS_mapping.csv` in it.
 3. Create the environment and install the packages:
 
    ```powershell
