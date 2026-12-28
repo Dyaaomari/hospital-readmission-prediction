@@ -1,0 +1,19 @@
+question,group,stays,early_readmissions,rate_percent
+Q1 previous inpatient visits,0,66242,5690,8.59
+Q1 previous inpatient visits,1,18984,2516,13.25
+Q1 previous inpatient visits,2,7300,1309,17.93
+Q1 previous inpatient visits,3,3271,688,21.03
+Q1 previous inpatient visits,4,1574,380,24.14
+Q1 previous inpatient visits,5+,1969,731,37.13
+Q2 age,[0-10),160,3,1.88
+Q2 age,[10-20),690,40,5.8
+Q2 age,[20-30),1649,236,14.31
+Q2 age,[30-40),3764,424,11.26
+Q2 age,[40-50),9607,1024,10.66
+Q2 age,[50-60),17060,1667,9.77
+Q2 age,[60-70),22058,2493,11.3
+Q2 age,[70-80),25329,3054,12.06
+Q2 age,[80-90),16434,2065,12.57
+Q2 age,[90-100),2589,308,11.9
+Q3 HbA1c test (non-elective diabetes stays),Not tested,5101,740,14.51
+Q3 HbA1c test (non-elective diabetes stays),Tested,2500,234,9.36

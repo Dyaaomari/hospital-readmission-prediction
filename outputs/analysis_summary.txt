@@ -1,0 +1,13 @@
+PHASE 1 ANALYSIS SUMMARY
+Clean dataset: 99,340 stays, 51 columns
+Overall early readmission rate: 11.39%
+
+NumPy
+- Median stay: 4 days
+- Mean previous visits: 2.02 (readmitted early) vs 1.09 (all other stays)
+- Strongest correlation with early readmission: number_inpatient (0.168)
+
+Pandas (early readmission rate)
+- Q1 Previous inpatient visits: 8.59% with none, 37.13% with five or more
+- Q2 Age: highest in [20-30) (14.31%), lowest in [0-10) (1.88%)
+- Q3 HbA1c, non-elective diabetes stays: 9.36% tested, 14.51% not tested
