@@ -1,0 +1,81 @@
+GIT EVIDENCE - Hospital Readmission Prediction, Phase 1
+Real terminal output, recorded while the work was done.
+
+=== 1. Status on the analysis branch, before committing ===
+
+$ git branch
+  main
+* phase1-analysis
+
+$ git status --short -- notebooks outputs README.md .gitignore
+ M .gitignore
+ M README.md
+ M notebooks/01_initial_exploration.ipynb
+?? notebooks/02_analysis.ipynb
+?? outputs/
+
+=== 2. Two commits on the branch ===
+
+$ git commit -m Add NumPy and Pandas analysis with exported results
+[phase1-analysis 4617b73] Add NumPy and Pandas analysis with exported results
+ 4 files changed, 1539 insertions(+)
+ create mode 100644 notebooks/02_analysis.ipynb
+ create mode 100644 outputs/analysis_summary.txt
+ create mode 100644 outputs/numeric_statistics.csv
+ create mode 100644 outputs/readmission_by_group.csv
+
+$ git commit -m Document analysis, dataset license and AI assistance
+[phase1-analysis 3011c0a] Document analysis, dataset license and AI assistance
+ 3 files changed, 46 insertions(+), 6 deletions(-)
+
+=== 3. Merge into main (--no-ff keeps the branch visible in the history) ===
+
+$ git switch main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+
+$ git merge --no-ff phase1-analysis -m Merge branch 'phase1-analysis' into main
+Merge made by the 'ort' strategy.
+ .gitignore                             |    1 +
+ README.md                              |   49 +-
+ notebooks/01_initial_exploration.ipynb |    2 +-
+ notebooks/02_analysis.ipynb            | 1498 ++++++++++++++++++++++++++++++++
+ outputs/analysis_summary.txt           |   13 +
+ outputs/numeric_statistics.csv         |    9 +
+ outputs/readmission_by_group.csv       |   19 +
+ 7 files changed, 1585 insertions(+), 6 deletions(-)
+ create mode 100644 notebooks/02_analysis.ipynb
+ create mode 100644 outputs/analysis_summary.txt
+ create mode 100644 outputs/numeric_statistics.csv
+ create mode 100644 outputs/readmission_by_group.csv
+
+=== 4. Log and status after the merge ===
+
+$ git log --graph --oneline --decorate --all
+*   8bde1fe (HEAD -> main) Merge branch 'phase1-analysis' into main
+|\  
+| * 3011c0a (phase1-analysis) Document analysis, dataset license and AI assistance
+| * 4617b73 Add NumPy and Pandas analysis with exported results
+|/  
+* d1c5708 (origin/main, origin/HEAD) Add preprocessing features
+* 4c46c26 Add Phase 1 data cleaning and move to Python 3.14
+* 122042a Initial commit
+
+$ git log --format=%h | %ad | %an | %s --date=iso
+8bde1fe | 2026-12-28 19:48:55 +0300 | Dyaa Omari | Merge branch 'phase1-analysis' into main
+3011c0a | 2026-12-28 19:48:55 +0300 | Dyaa Omari | Document analysis, dataset license and AI assistance
+4617b73 | 2026-12-28 19:48:55 +0300 | Dyaa Omari | Add NumPy and Pandas analysis with exported results
+d1c5708 | 2026-12-21 12:30:33 +0300 | Dyaa Omari | Add preprocessing features
+4c46c26 | 2026-12-21 10:26:44 +0300 | Dyaa Omari | Add Phase 1 data cleaning and move to Python 3.14
+122042a | 2026-12-20 06:49:24 +0300 | Dyaa | Initial commit
+
+$ git branch --merged
+* main
+  phase1-analysis
+
+$ git status -- notebooks outputs README.md .gitignore data
+On branch main
+Your branch is ahead of 'origin/main' by 3 commits.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
